@@ -1,0 +1,35 @@
+{
+  "name": "saas-video-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable Remotion-based SaaS product video studio with AI agent skills",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "compositions": "remotion compositions src/index.ts",
+    "render:tutorpe:draft": "remotion render src/index.ts TutorPeExplainer out/tutorpe-explainer-draft.mp4 --scale=0.5 --crf=26 --is-production=false",
+    "render:tutorpe": "remotion render src/index.ts TutorPeExplainer out/tutorpe-explainer.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "render:tutorpe:poster": "remotion still src/index.ts TutorPeExplainer out/tutorpe-poster.png --frame=540 --image-format=png && python -c \"from PIL import Image; Image.open('out/tutorpe-poster.png').save('out/tutorpe-poster.webp', 'WEBP', quality=90)\"",
+    "render:tutorpe:frames": "remotion render src/index.ts TutorPeExplainer out/qa-frames --frames=15,120,270,540,810,1110,1410,1680 --image-format=png --scale=0.5 --is-production=false",
+    "render:all:tutorpe": "npm run typecheck && npm run render:tutorpe:draft && npm run render:tutorpe && npm run render:tutorpe:poster"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.250",
+    "@remotion/player": "^4.0.250",
+    "@remotion/transitions": "^4.0.250",
+    "@fontsource/inter": "^5.1.1",
+    "@fontsource/jetbrains-mono": "^5.1.1",
+    "@fontsource/plus-jakarta-sans": "^5.1.1",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.250",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.3"
+  }
+}
