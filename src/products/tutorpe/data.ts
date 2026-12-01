@@ -4,13 +4,13 @@ import type { SceneTiming } from '../../utils/timing';
  * 60-second TutorPe Explainer Timeline (1800 frames @ 30 FPS)
  */
 export const TUTORPE_SCENES: SceneTiming[] = [
-  { id: 'scene-1-hook', title: 'Emotional Hook', startSec: 0, endSec: 7 },
-  { id: 'scene-2-problem', title: 'The Problem', startSec: 7, endSec: 15 },
-  { id: 'scene-3-intro', title: 'Product Introduction', startSec: 15, endSec: 23 },
-  { id: 'scene-4-fees', title: 'Fee Management', startSec: 23, endSec: 33 },
-  { id: 'scene-5-whatsapp', title: 'WhatsApp Reminders', startSec: 33, endSec: 43 },
-  { id: 'scene-6-all-in-one', title: 'Everything in One Place', startSec: 43, endSec: 53 },
-  { id: 'scene-7-cta', title: 'Call to Action', startSec: 53, endSec: 60 },
+  { id: 'scene-1-hook', title: 'Emotional Hook', startSec: 0, endSec: 9.5 },
+  { id: 'scene-2-problem', title: 'The Problem', startSec: 9.5, endSec: 17.0 },
+  { id: 'scene-3-intro', title: 'Product Introduction', startSec: 17.0, endSec: 26.8 },
+  { id: 'scene-4-fees', title: 'Fee Management', startSec: 26.8, endSec: 36.3 },
+  { id: 'scene-5-whatsapp', title: 'WhatsApp Reminders', startSec: 36.3, endSec: 46.5 },
+  { id: 'scene-6-all-in-one', title: 'Everything in One Place', startSec: 46.5, endSec: 55.0 },
+  { id: 'scene-7-cta', title: 'Call to Action', startSec: 55.0, endSec: 62.0 },
 ];
 
 export interface DemoStudentFee {

@@ -59,7 +59,7 @@ export const tutorpeConfig: ProductConfig = validateProductConfig({
     buttonText: 'Get Started with TutorPe',
     subtext: 'Built for Indian tutors & coaching institutes',
   },
-  videoDurationSeconds: 60,
+  videoDurationSeconds: 62,
   fps: 30,
   language: 'en-IN',
 });

@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Sequence, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig } from 'remotion';
 import { getSceneFrames } from '../utils/timing';
 import { TUTORPE_SCENES } from '../products/tutorpe/data';
 import { Scene1Hook } from '../products/tutorpe/scenes/Scene1Hook';
@@ -30,9 +30,10 @@ export const TutorPeExplainer: React.FC<TutorPeExplainerProps> = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#09090B' }}>
-      {TUTORPE_SCENES.map((scene) => {
+      {TUTORPE_SCENES.map((scene, index) => {
         const SceneComponent = SCENE_COMPONENTS[scene.id];
         const { from, durationInFrames } = getSceneFrames(scene, fps);
+        const voiceoverFile = `audio/tutorpe/scene-${index + 1}.wav`;
 
         return (
           <Sequence
@@ -42,6 +43,9 @@ export const TutorPeExplainer: React.FC<TutorPeExplainerProps> = () => {
             durationInFrames={durationInFrames}
           >
             <SceneComponent />
+            <Sequence from={2} durationInFrames={Math.max(1, durationInFrames - 2)}>
+              <Audio src={staticFile(voiceoverFile)} volume={0.95} />
+            </Sequence>
           </Sequence>
         );
       })}
