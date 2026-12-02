@@ -5,6 +5,15 @@ import { tutorpeConfig } from './products/tutorpe/config';
 import { TUTORPE_SCENES } from './products/tutorpe/data';
 import { getSceneFrames, secToFrames } from './utils/timing';
 import { TutorPeExplainer } from './compositions/TutorPeExplainer';
+import { OrderNFlowExplainer } from './compositions/OrderNFlowExplainer';
+import { ordernflowConfig } from './products/ordernflow/config';
+import { ORDERNFLOW_SCENES } from './products/ordernflow/data';
+import { Scene1Hook as OrderNFlowScene1 } from './products/ordernflow/scenes/Scene1Hook';
+import { Scene2Setup as OrderNFlowScene2 } from './products/ordernflow/scenes/Scene2Setup';
+import { Scene3GuestQR as OrderNFlowScene3 } from './products/ordernflow/scenes/Scene3GuestQR';
+import { Scene4KitchenKDS as OrderNFlowScene4 } from './products/ordernflow/scenes/Scene4KitchenKDS';
+import { Scene5TeamGlobal as OrderNFlowScene5 } from './products/ordernflow/scenes/Scene5TeamGlobal';
+import { Scene6CTA as OrderNFlowScene6 } from './products/ordernflow/scenes/Scene6CTA';
 import { Scene1Hook } from './products/tutorpe/scenes/Scene1Hook';
 import { Scene2Problem } from './products/tutorpe/scenes/Scene2Problem';
 import { Scene3Intro } from './products/tutorpe/scenes/Scene3Intro';
@@ -41,6 +50,40 @@ export const RemotionRoot: React.FC = () => {
       <Folder name="TutorPe-Scenes">
         {TUTORPE_SCENES.map((scene, index) => {
           const entry = sceneEntries[index];
+          const { durationInFrames } = getSceneFrames(scene, landscape.fps);
+          return (
+            <Composition
+              key={scene.id}
+              id={entry.id}
+              component={entry.component}
+              durationInFrames={durationInFrames}
+              fps={landscape.fps}
+              width={landscape.width}
+              height={landscape.height}
+            />
+          );
+        })}
+      </Folder>
+
+      <Composition
+        id="OrderNFlowExplainer"
+        component={OrderNFlowExplainer}
+        durationInFrames={secToFrames(ordernflowConfig.videoDurationSeconds, landscape.fps)}
+        fps={landscape.fps}
+        width={landscape.width}
+        height={landscape.height}
+      />
+
+      <Folder name="OrderNFlow-Scenes">
+        {[
+          { id: 'OrderNFlow-Scene1-Hook', component: OrderNFlowScene1 },
+          { id: 'OrderNFlow-Scene2-Setup', component: OrderNFlowScene2 },
+          { id: 'OrderNFlow-Scene3-GuestQR', component: OrderNFlowScene3 },
+          { id: 'OrderNFlow-Scene4-KitchenKDS', component: OrderNFlowScene4 },
+          { id: 'OrderNFlow-Scene5-TeamGlobal', component: OrderNFlowScene5 },
+          { id: 'OrderNFlow-Scene6-CTA', component: OrderNFlowScene6 },
+        ].map((entry, index) => {
+          const scene = ORDERNFLOW_SCENES[index];
           const { durationInFrames } = getSceneFrames(scene, landscape.fps);
           return (
             <Composition

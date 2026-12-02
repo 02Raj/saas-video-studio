@@ -12,7 +12,11 @@
     "render:tutorpe": "remotion render src/index.ts TutorPeExplainer out/tutorpe-explainer.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
     "render:tutorpe:poster": "remotion still src/index.ts TutorPeExplainer out/tutorpe-poster.png --frame=540 --image-format=png && python -c \"from PIL import Image; Image.open('out/tutorpe-poster.png').save('out/tutorpe-poster.webp', 'WEBP', quality=90)\"",
     "render:tutorpe:frames": "remotion render src/index.ts TutorPeExplainer out/qa-frames --frames=15,120,270,540,810,1110,1410,1680 --image-format=png --scale=0.5 --is-production=false",
-    "render:all:tutorpe": "npm run typecheck && npm run render:tutorpe:draft && npm run render:tutorpe && npm run render:tutorpe:poster"
+    "render:all:tutorpe": "npm run typecheck && npm run render:tutorpe:draft && npm run render:tutorpe && npm run render:tutorpe:poster",
+    "render:ordernflow:frames": "remotion render src/index.ts OrderNFlowExplainer out/ordernflow-qa --frames=30,240,580,880,1040,1260 --image-format=png --scale=0.5 --is-production=false",
+    "render:ordernflow:draft": "remotion render src/index.ts OrderNFlowExplainer out/ordernflow-explainer-draft.mp4 --scale=0.5 --crf=26 --is-production=false",
+    "render:ordernflow": "remotion render src/index.ts OrderNFlowExplainer out/ordernflow-explainer.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "render:ordernflow:poster": "remotion still src/index.ts OrderNFlowExplainer out/ordernflow-poster.png --frame=780 --image-format=png && python -c \"from PIL import Image; Image.open('out/ordernflow-poster.png').save('out/ordernflow-poster.webp', 'WEBP', quality=90)\""
   },
   "dependencies": {
     "@remotion/cli": "^4.0.250",
